@@ -2,10 +2,10 @@
 export const profile = {
   name: "Yesinka Vlorena Mutiasari",
   initials: "YV",
-  roles: ["Mahasiswa Informatika Tingkat Akhir", "Data Analytics & Data Science Enthusiast", "Front-end Learner"],
+  roles: ["Mahasiswa Informatika Tingkat Akhir", "Data Analytics & Data Science Enthusiast", "Front-end & Web Developer", "Mobile Developer"],
   campus: "Universitas Bhinneka Nusantara",
   intro:
-    "Mahasiswa Informatika tingkat akhir yang sangat tertarik pada data analytics dan data science. Saya terbiasa dengan Python dan SQL, pernah terlibat dalam proyek deteksi anomali saat magang, dan sedang memperdalam front end dengan React dan Laravel.",
+    "Mahasiswa Informatika tingkat akhir yang berfokus pada data analytics dan data science. Saya membangun NutriMate, sistem rekomendasi makanan personal, pernah magang di bidang machine learning, dan terus memperdalam Python, SQL, serta pengembangan web.",
   linkedin: "https://www.linkedin.com/in/yesinka-vlorena-mutiasari-6252283a6/",
   github: "https://github.com/yesinkavlorena",
   email: "yesinka28@gmail.com",
@@ -116,3 +116,4 @@ export const featured = [
     link: "https://github.com/neimasilk/Aviation-Anomaly-Detection",
   },
 ];
+

@@ -27,8 +27,8 @@ function useTyping(words) {
 }
 
 const focus = [
-  ["Data Analytics & Data Science", "Bidang yang paling saya minati. Saat tertarik pada sesuatu, saya mendalaminya sampai tuntas.", true],
-  ["Front-end yang terus diasah", "Sedang memperdalam React dan antarmuka web, serta Laravel untuk sisi server.", false],
+  ["Data Analytics & Data Science", "Saya suka melakukan analisis terhadap suatu data, melakukan preprocessing, dan juga membangun model rekomendasi. Saya memiliki beberapa project yang berkaitan dengan Data", true],
+  ["Front-end", "Beberapa project website saya dibangun dengan tampilan antarmuka yang dibuat semenarik mungkin dan juga responsif untuk pengguna.", false],
   ["Dari web ke Android", "NutriMate hadir sebagai aplikasi web untuk rekomendasi makanan dan aplikasi Android untuk mengenali makanan lewat kamera.", false],
 ];
 
@@ -94,11 +94,6 @@ export default function Home() {
       <section className="container section">
         <h2 className="section-title">Tentang saya</h2>
         <div className="about">
-          <p>
-            Saya mahasiswa Program Studi Informatika di {profile.campus}. Saya menikmati proses mengubah data
-            menjadi wawasan dan ide menjadi aplikasi yang bisa dipakai: dari menyiapkan data dengan Python dan
-            SQL, merancang database, sampai membangun antarmuka yang nyaman.
-          </p>
           <div className="grid-3">
             {focus.map(([t, d, hl]) => (
               <article className={"card" + (hl ? " hl" : "")} key={t}>
