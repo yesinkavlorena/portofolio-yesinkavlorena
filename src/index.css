@@ -317,3 +317,48 @@ a { color: inherit; text-decoration: none; }
   .tgroup li { align-items: center; text-align: center; gap: 6px; padding: 10px 2px; border-radius: 14px; font-size: .72rem; }
   .tgroup li span { width: 36px; height: 36px; border-radius: 11px; font-size: .7rem; }
 }
+
+/* ===== Fitur khusus HP ===== */
+html { -webkit-tap-highlight-color: transparent; }
+
+/* Cincin warna berputar di foto profil */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes spin-ring { to { --a: 360deg; } }
+
+@media (max-width: 640px) {
+  /* 1. Menu mengambang di bawah layar, seperti aplikasi */
+  body { padding-bottom: 88px; }
+  .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+  .menu-btn { display: none; }
+  .nav-links, .nav-links.open {
+    position: fixed; display: flex; flex-direction: row; justify-content: space-between; gap: 4px;
+    top: auto; right: auto; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    width: min(92vw, 360px); padding: 6px; z-index: 70;
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 30px rgba(28,39,51,.2);
+  }
+  .nav-links a { flex: 1; text-align: center; padding: 11px 8px; font-size: .88rem; }
+  .nav-links a.active { background: var(--accent); color: var(--bg); }
+
+  /* 2. Cincin warna berputar di foto */
+  .avatar { border: 3px solid transparent; box-shadow: var(--shadow);
+    background: conic-gradient(from var(--a), var(--accent), var(--accent-2), var(--soft), var(--accent)) border-box;
+    animation: spin-ring 5s linear infinite; }
+
+  /* 3. Efek tekan saat disentuh */
+  .btn:active, .chip:active, .social:active, .icon-btn:active { transform: scale(.97); }
+  .card:active, .cred:active, .tgroup:active { border-color: var(--accent-2); }
+}
+
+/* 4. Kartu muncul halus saat digulir (Chrome Android dan browser yang mendukung) */
+@supports (animation-timeline: view()) {
+  @media (max-width: 640px) {
+    @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+    .card:not(.feature), .tgroup, .cred, .social, .contact-hero {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}

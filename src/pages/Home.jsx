@@ -29,7 +29,7 @@ function useTyping(words) {
 const focus = [
   ["Data Analytics & Data Science", "Saya suka melakukan analisis terhadap suatu data, melakukan preprocessing, dan juga membangun model rekomendasi. Saya memiliki beberapa project yang berkaitan dengan Data", true],
   ["Front-end", "Beberapa project website saya dibangun dengan tampilan antarmuka yang dibuat semenarik mungkin dan juga responsif untuk pengguna.", false],
-  ["Dari web ke Android", "NutriMate hadir sebagai aplikasi web untuk rekomendasi makanan dan aplikasi Android untuk mengenali makanan lewat kamera.", false],
+  ["Dari web ke Android", "Web Aplikasi Nutrimate saya sedang dalam masa pengembangan untuk Android Native.", false],
 ];
 
 const credentials = [...certs, ...workshops.map((w) => ({ type: "Workshop", ...w }))].sort((a, b) => b.year - a.year);
