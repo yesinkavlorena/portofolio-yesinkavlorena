@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { profile, timeline, certs, workshops, featured } from "../data";
+import { profile, timeline, certs, workshops, featured, nowWorking } from "../data";
 import { useLang } from "../i18n";
 import TechGroups from "../components/TechGroups";
 
@@ -94,26 +94,17 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="datacard" aria-hidden="true">
-          <p className="dc-title">{t("dc_title")}</p>
-          <svg viewBox="0 0 320 170" className="dc-chart">
-            <defs>
-              <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" style={{ stopColor: "var(--accent)", stopOpacity: 0.35 }} />
-                <stop offset="100%" style={{ stopColor: "var(--accent)", stopOpacity: 0 }} />
-              </linearGradient>
-            </defs>
-            {[40, 80, 120].map((y) => <line key={y} x1="0" x2="320" y1={y} y2={y} className="dc-grid" />)}
-            <path className="dc-area" d="M0 128 C40 118 60 80 100 88 S160 128 200 66 S280 36 320 26 L320 170 L0 170 Z" fill="url(#area)" />
-            <path className="dc-line" pathLength="1" d="M0 128 C40 118 60 80 100 88 S160 128 200 66 S280 36 320 26" />
-            <circle className="dc-dot" cx="320" cy="26" r="5" />
-          </svg>
-          <div className="dc-bars">
-            {[38, 62, 48, 80, 56, 92, 70].map((v, i) => <i key={i} style={{ height: v + "%", animationDelay: i * 0.08 + "s" }} />)}
-          </div>
-          <ol className="dc-steps">
-            <li>{t("dc1")}</li><li>{t("dc2")}</li><li>{t("dc3")}</li><li>{t("dc4")}</li>
-          </ol>
+        <div className="datacard">
+          <p className="dc-title">{t("now_title")}</p>
+          <ul className="now-list">
+            {nowWorking.map((n, i) => (
+              <li key={i}>
+                <span className="now-ic">{n.mono}</span>
+                <span className="now-tx"><strong>{L(n.title)}</strong><span>{n.tech}</span></span>
+                <span className="now-st"><i />{L(n.status)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -165,12 +156,12 @@ export default function Home() {
         <h2 className="section-title">{t("creds_title")}</h2>
         <p className="section-sub">{t("creds_sub")}</p>
         <div className="creds">
-          {credentials.map((c) => (
-            <article className="cred" key={c.title}>
+          {credentials.map((c, i) => (
+            <article className="cred" key={i}>
               <div className="cred-year"><strong>{c.year}</strong><span>{L(c.type)}</span></div>
               <div className="cred-body">
                 <span className="cred-check">✓</span>
-                <h3>{c.title}</h3>
+                <h3>{L(c.title)}</h3>
               </div>
             </article>
           ))}

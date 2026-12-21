@@ -17,7 +17,7 @@ function TiltCard({ p }) {
   return (
     <article className="card project" style={style} onPointerMove={move} onPointerLeave={() => setStyle({})}>
       <span className={"tag " + p.type.toLowerCase()}>{p.type}</span>
-      <h3>{p.title}</h3>
+      <h3>{L(p.title)}</h3>
       <p>{L(p.desc)}</p>
       <ul className="stack">
         {p.stack.map((s) => <li key={s}>{s}</li>)}
@@ -28,7 +28,7 @@ function TiltCard({ p }) {
 }
 
 export default function Projects() {
-  const { t } = useLang();
+  const { t, L } = useLang();
   const [active, setActive] = useState("all");
   const shown = projects.filter((p) => active === "all" || p.type === active);
   return (
@@ -43,7 +43,7 @@ export default function Projects() {
         ))}
       </div>
       <div className="grid-3">
-        {shown.map((p) => <TiltCard key={p.title} p={p} />)}
+        {shown.map((p) => <TiltCard key={L(p.title)} p={p} />)}
       </div>
     </section>
   );
