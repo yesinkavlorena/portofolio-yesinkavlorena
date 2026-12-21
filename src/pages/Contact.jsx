@@ -13,8 +13,8 @@ function Icon({ name }) {
 
 const socials = [
   ["instagram", "Instagram", "@" + profile.instagram, "https://instagram.com/" + profile.instagram],
-  ["linkedin", "LinkedIn", "Yesinka Vlorena Mutiasari", profile.linkedin],
   ["github", "GitHub", "yesinkavlorena", profile.github],
+  ["linkedin", "LinkedIn", "Yesinka Vlorena Mutiasari", profile.linkedin],
 ];
 
 export default function Contact() {
