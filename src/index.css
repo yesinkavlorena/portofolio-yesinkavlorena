@@ -307,3 +307,13 @@ a { color: inherit; text-decoration: none; }
   .tgroup li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 16px; background: var(--surface); box-shadow: 0 1px 2px rgba(28,39,51,.05); font-size: .9rem; }
   .tgroup li span { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(145deg, var(--accent), var(--accent-2)); color: var(--bg); font-size: .75rem; }
 }
+
+/* ===== HP: teknologi tanpa geser, tersusun ke bawah ===== */
+@media (max-width: 640px) {
+  .tgroups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow: visible; scroll-snap-type: none; margin-inline: 0; padding: 0; }
+  .tgroup { padding: 16px; }
+  .tgroup h3 { margin-bottom: 12px; font-size: .95rem; }
+  .tgroup ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tgroup li { align-items: center; text-align: center; gap: 6px; padding: 10px 2px; border-radius: 14px; font-size: .72rem; }
+  .tgroup li span { width: 36px; height: 36px; border-radius: 11px; font-size: .7rem; }
+}
