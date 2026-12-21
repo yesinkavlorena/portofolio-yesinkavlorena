@@ -4,13 +4,13 @@ export const profile = {
   name: "Yesinka Vlorena Mutiasari",
   initials: "YV",
   roles: {
-    id: ["Mahasiswa Informatika Tingkat Akhir", "Data Analytics & Data Science Enthusiast", "Front-end & Web Developer", "Mobile Developer"],
-    en: ["Final-Year Informatics Student", "Data Analytics & Data Science Enthusiast", "Front-end & Web Developer", "Mobile Developer"],
+    id: ["Data Analytics & Data Science Enthusiast", "Front-end & Web Developer", "Mobile Developer"],
+    en: ["Data Analytics & Data Science Enthusiast", "Front-end & Web Developer", "Mobile Developer"],
   },
   campus: "Universitas Bhinneka Nusantara",
   intro: {
-    id: "Mahasiswa Informatika tingkat akhir yang berfokus pada data analytics dan data science. Saya membangun NutriMate, sistem rekomendasi makanan personal, pernah magang di bidang machine learning, dan terus memperdalam Python, SQL, serta pengembangan web.",
-    en: "Final-year Informatics student focused on data analytics and data science. I built NutriMate, a personalized food recommendation system, interned in machine learning, and keep deepening my skills in Python, SQL, and web development.",
+    id: "Mahasiswa Informatika tingkat akhir yang berfokus pada data analytics dan data science. Saya membangun NutriMate, yaitu sistem rekomendasi makanan personal, saya pernah magang di lab data science UBHINUS terutama di bidang machine learning, dan terus memperdalam Python, SQL, serta pengembangan web.",
+    en: "Final-year Informatics student focused on data analytics and data science. Developed NutriMate, a personalized food recommendation system, and gained internship experience in machine learning at the UBHINUS Data Science Laboratory. Continuously improving skills in Python, SQL, and web development.",
   },
   linkedin: "https://www.linkedin.com/in/yesinka-vlorena-mutiasari-6252283a6/",
   github: "https://github.com/yesinkavlorena",
