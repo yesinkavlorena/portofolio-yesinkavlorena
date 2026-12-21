@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { profile } from "../data";
+import { useLang } from "../i18n";
 
 const links = [
-  ["/", "Beranda"],
-  ["/projects", "Proyek"],
-  ["/contact", "Kontak"],
+  ["/", "nav_home"],
+  ["/projects", "nav_projects"],
+  ["/contact", "nav_contact"],
 ];
 
 export default function Layout() {
+  const { lang, setLang, t } = useLang();
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
@@ -48,27 +50,36 @@ export default function Layout() {
       <div className="progress" style={{ width: progress + "%" }} />
       <header className="nav">
         <div className="container nav-inner">
-          <NavLink to="/" className="brand" aria-label="Beranda">
+          <NavLink to="/" className="brand" aria-label={t("brand_aria")}>
             <span className="mono">{profile.initials}</span>
             <span className="brand-name">Yesinka</span>
           </NavLink>
           <nav className={"nav-links" + (open ? " open" : "")}>
-            {links.map(([to, label]) => (
+            {links.map(([to, key]) => (
               <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => (isActive ? "active" : "")}>
-                {label}
+                {t(key)}
               </NavLink>
             ))}
           </nav>
           <div className="nav-actions">
             <button
+              className="lang-btn"
+              onClick={() => setLang(lang === "id" ? "en" : "id")}
+              aria-label={t("lang_aria")}
+              title={t("lang_aria")}
+            >
+              <span className={lang === "id" ? "on" : ""}>ID</span>
+              <span className={lang === "en" ? "on" : ""}>EN</span>
+            </button>
+            <button
               className="icon-btn"
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              aria-label="Ganti tema"
-              title="Ganti tema"
+              aria-label={t("theme_aria")}
+              title={t("theme_aria")}
             >
               {theme === "light" ? "☾" : "☀"}
             </button>
-            <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label="Buka menu">
+            <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-label={t("menu_aria")}>
               {open ? "✕" : "☰"}
             </button>
           </div>

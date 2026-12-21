@@ -1,12 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { profile, timeline, certs, workshops, featured } from "../data";
+import { useLang } from "../i18n";
 import TechGroups from "../components/TechGroups";
 
 function useTyping(words) {
   const [text, setText] = useState("");
   const [i, setI] = useState(0);
   const [del, setDel] = useState(false);
+
+  // Mulai ulang ketikan saat bahasa berganti
+  useEffect(() => {
+    setText("");
+    setI(0);
+    setDel(false);
+  }, [words]);
+
   useEffect(() => {
     const word = words[i % words.length];
     const t = setTimeout(
@@ -27,15 +36,37 @@ function useTyping(words) {
 }
 
 const focus = [
-  ["Data Analytics & Data Science", "Saya suka melakukan analisis terhadap suatu data, melakukan preprocessing, dan juga membangun model rekomendasi. Saya memiliki beberapa project yang berkaitan dengan Data", true],
-  ["Front-end", "Beberapa project website saya dibangun dengan tampilan antarmuka yang dibuat semenarik mungkin dan juga responsif untuk pengguna.", false],
-  ["Dari web ke Android", "Web Aplikasi Nutrimate saya sedang dalam masa pengembangan untuk Android Native.", false],
+  [
+    { id: "Data Analytics & Data Science", en: "Data Analytics & Data Science" },
+    {
+      id: "Saya suka melakukan analisis terhadap suatu data, melakukan preprocessing, dan juga membangun model rekomendasi. Saya memiliki beberapa project yang berkaitan dengan Data",
+      en: "I enjoy analyzing data, preprocessing it, and building recommendation models. I have several projects related to data.",
+    },
+    true,
+  ],
+  [
+    { id: "Front-end", en: "Front-end" },
+    {
+      id: "Beberapa project website saya dibangun dengan tampilan antarmuka yang dibuat semenarik mungkin dan juga responsif untuk pengguna.",
+      en: "Several of my website projects are built with interfaces designed to be as appealing as possible and responsive for users.",
+    },
+    false,
+  ],
+  [
+    { id: "Dari web ke Android", en: "From web to Android" },
+    {
+      id: "Web Aplikasi Nutrimate saya sedang dalam masa pengembangan untuk Android Native.",
+      en: "My NutriMate web app is currently being developed as a native Android app.",
+    },
+    false,
+  ],
 ];
 
-const credentials = [...certs, ...workshops.map((w) => ({ type: "Workshop", ...w }))].sort((a, b) => b.year - a.year);
+const credentials = [...certs, ...workshops.map((w) => ({ type: { id: "Workshop", en: "Workshop" }, ...w }))].sort((a, b) => b.year - a.year);
 
 export default function Home() {
-  const role = useTyping(profile.roles);
+  const { t, L } = useLang();
+  const role = useTyping(L(profile.roles));
   const [tab, setTab] = useState(0);
   const f = featured[tab];
 
@@ -52,19 +83,19 @@ export default function Home() {
     <>
       <section className="container hero">
         <div className="hero-text">
-          <img src="/foto.jpg" alt="Foto Yesinka Vlorena Mutiasari" className="avatar" />
-          <p className="pill"><span className="dot" /> Mahasiswa tingkat akhir, terbuka untuk peluang di bidang data</p>
+          <img src="/foto.jpg" alt={t("photo_alt")} className="avatar" />
+          <p className="pill"><span className="dot" /> {t("pill")}</p>
           <h1>{profile.name}</h1>
           <p className="typing">{role}<span className="caret" /></p>
-          <p className="lead">{profile.intro}</p>
+          <p className="lead">{L(profile.intro)}</p>
           <div className="btn-row">
-            <Link to="/projects" className="btn primary">Lihat proyek</Link>
-            <Link to="/contact" className="btn ghost">Hubungi saya</Link>
+            <Link to="/projects" className="btn primary">{t("view_projects")}</Link>
+            <Link to="/contact" className="btn ghost">{t("contact_me")}</Link>
           </div>
         </div>
 
         <div className="datacard" aria-hidden="true">
-          <p className="dc-title">Dari data ke wawasan</p>
+          <p className="dc-title">{t("dc_title")}</p>
           <svg viewBox="0 0 320 170" className="dc-chart">
             <defs>
               <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
@@ -81,24 +112,24 @@ export default function Home() {
             {[38, 62, 48, 80, 56, 92, 70].map((v, i) => <i key={i} style={{ height: v + "%", animationDelay: i * 0.08 + "s" }} />)}
           </div>
           <ol className="dc-steps">
-            <li>Kumpulkan</li><li>Bersihkan</li><li>Modelkan</li><li>Visualisasikan</li>
+            <li>{t("dc1")}</li><li>{t("dc2")}</li><li>{t("dc3")}</li><li>{t("dc4")}</li>
           </ol>
         </div>
       </section>
 
       <section className="container techband">
-        <p className="tech-label">Bahasa pemrograman & teknologi keahlian saya</p>
+        <p className="tech-label">{t("tech_label")}</p>
         <TechGroups />
       </section>
 
       <section className="container section">
-        <h2 className="section-title">Tentang saya</h2>
+        <h2 className="section-title">{t("about")}</h2>
         <div className="about">
           <div className="grid-3">
-            {focus.map(([t, d, hl]) => (
-              <article className={"card" + (hl ? " hl" : "")} key={t}>
-                <h3>{t}</h3>
-                <p>{d}</p>
+            {focus.map(([title, desc, hl], i) => (
+              <article className={"card" + (hl ? " hl" : "")} key={i}>
+                <h3>{L(title)}</h3>
+                <p>{L(desc)}</p>
               </article>
             ))}
           </div>
@@ -106,7 +137,7 @@ export default function Home() {
       </section>
 
       <section className="container section">
-        <h2 className="section-title">Proyek unggulan</h2>
+        <h2 className="section-title">{t("featured")}</h2>
         <div className="chips">
           {featured.map((x, i) => (
             <button key={x.id} className={"chip" + (tab === i ? " on" : "")} onClick={() => setTab(i)}>{x.tab}</button>
@@ -115,28 +146,28 @@ export default function Home() {
         <article className="card feature" key={f.id}>
           <div>
             <h3>{f.title}</h3>
-            <p className="where">{f.sub}</p>
-            <p>{f.desc}</p>
+            <p className="where">{L(f.sub)}</p>
+            <p>{L(f.desc)}</p>
             <ul className="stack">
-              {f.chips.map((c) => <li key={c}>{c}</li>)}
+              {f.chips.map((c, i) => <li key={i}>{L(c)}</li>)}
             </ul>
-            {f.link && <a className="btn primary" href={f.link} target="_blank" rel="noreferrer">Lihat di GitHub</a>}
+            {f.link && <a className="btn primary" href={f.link} target="_blank" rel="noreferrer">{t("view_github")}</a>}
           </div>
           <ol className="steps">
-            {f.steps.map(([t, d]) => (
-              <li key={t}><h4>{t}</h4><p>{d}</p></li>
+            {f.steps.map(([title, desc], i) => (
+              <li key={i}><h4>{L(title)}</h4><p>{L(desc)}</p></li>
             ))}
           </ol>
         </article>
       </section>
 
       <section className="container section">
-        <h2 className="section-title">Workshop & sertifikasi</h2>
-        <p className="section-sub">Saya beberapa kali mengikuti workshop seputar data untuk memperdalam analitik dan data science.</p>
+        <h2 className="section-title">{t("creds_title")}</h2>
+        <p className="section-sub">{t("creds_sub")}</p>
         <div className="creds">
           {credentials.map((c) => (
             <article className="cred" key={c.title}>
-              <div className="cred-year"><strong>{c.year}</strong><span>{c.type}</span></div>
+              <div className="cred-year"><strong>{c.year}</strong><span>{L(c.type)}</span></div>
               <div className="cred-body">
                 <span className="cred-check">✓</span>
                 <h3>{c.title}</h3>
@@ -147,14 +178,14 @@ export default function Home() {
       </section>
 
       <section className="container section">
-        <h2 className="section-title">Perjalanan</h2>
+        <h2 className="section-title">{t("journey")}</h2>
         <ol className="timeline">
-          {timeline.map((t) => (
-            <li key={t.title}>
-              <span className="when">{t.when}</span>
-              <h3>{t.title}</h3>
-              <p className="where">{t.where}</p>
-              <p>{t.note}</p>
+          {timeline.map((item, i) => (
+            <li key={i}>
+              <span className="when">{L(item.when)}</span>
+              <h3>{L(item.title)}</h3>
+              <p className="where">{L(item.where)}</p>
+              <p>{L(item.note)}</p>
             </li>
           ))}
         </ol>

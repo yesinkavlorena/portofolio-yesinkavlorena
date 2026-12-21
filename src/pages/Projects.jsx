@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { projects } from "../data";
+import { useLang } from "../i18n";
 
-const filters = ["Semua", "Data", "Web", "Mobile"];
+const filters = ["all", "Data", "Web", "Mobile"];
 
 function TiltCard({ p }) {
+  const { t, L } = useLang();
   const [style, setStyle] = useState({});
   const move = (e) => {
     if (e.pointerType !== "mouse") return;
@@ -16,25 +18,28 @@ function TiltCard({ p }) {
     <article className="card project" style={style} onPointerMove={move} onPointerLeave={() => setStyle({})}>
       <span className={"tag " + p.type.toLowerCase()}>{p.type}</span>
       <h3>{p.title}</h3>
-      <p>{p.desc}</p>
+      <p>{L(p.desc)}</p>
       <ul className="stack">
         {p.stack.map((s) => <li key={s}>{s}</li>)}
       </ul>
-      {p.link && <a className="link" href={p.link} target="_blank" rel="noreferrer">Lihat proyek</a>}
+      {p.link && <a className="link" href={p.link} target="_blank" rel="noreferrer">{t("view_project")}</a>}
     </article>
   );
 }
 
 export default function Projects() {
-  const [active, setActive] = useState("Semua");
-  const shown = projects.filter((p) => active === "Semua" || p.type === active);
+  const { t } = useLang();
+  const [active, setActive] = useState("all");
+  const shown = projects.filter((p) => active === "all" || p.type === active);
   return (
     <section className="container section">
-      <h2 className="section-title">Proyek</h2>
-      <p className="section-sub">Beberapa karya dari tugas kuliah dan eksplorasi pribadi.</p>
+      <h2 className="section-title">{t("projects_title")}</h2>
+      <p className="section-sub">{t("projects_sub")}</p>
       <div className="chips" role="tablist">
         {filters.map((f) => (
-          <button key={f} className={"chip" + (active === f ? " on" : "")} onClick={() => setActive(f)}>{f}</button>
+          <button key={f} className={"chip" + (active === f ? " on" : "")} onClick={() => setActive(f)}>
+            {f === "all" ? t("all") : f}
+          </button>
         ))}
       </div>
       <div className="grid-3">
